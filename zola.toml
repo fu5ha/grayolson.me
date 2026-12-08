@@ -5,6 +5,7 @@ compile_sass = true
 build_search_index = false
 generate_feeds = true
 feed_filenames = ["rss.xml", "atom.xml"]
+ignored_content = ["**/assets/**", "assets/*"]
 
 [markdown]
 
