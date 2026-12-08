@@ -1,8 +1,5 @@
-# node / npm
-node_modules
+# Zola build output
+/public
+
 *.log
-
-# phenomic build
-dist
-
 *.DS_Store

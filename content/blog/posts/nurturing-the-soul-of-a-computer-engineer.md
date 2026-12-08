@@ -1,9 +1,10 @@
----
-layout: Post
-title: "(Nurturing) The Soul of a Computer Engineer"
-date: 2024-10-07
-featured: true
----
++++
+title = "(Nurturing) The Soul of a Computer Engineer"
+date = 2024-10-07
+
+[extra]
+featured = true
++++
 
 #### A love letter to myself, to computers, and to the culture that surrounds them
 

@@ -1,8 +1,7 @@
----
-layout: Post
-title: "AP Photo Breadth Portfolio"
-date: 2015-12-18
----
++++
+title = "AP Photo Breadth Portfolio"
+date = 2015-12-18
++++
 
 This is a culmination of all the photos I took this semester and some that I took previously.
 It is meant to show the breadth of work that I am capable of within the photograhpic medium.

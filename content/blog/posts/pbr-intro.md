@@ -1,9 +1,11 @@
----
-layout: Post
-title: "An Intro to Physically Based Rendering for Artists and Programmers - Part 1"
-date: 2019-01-31
-featured: true
----
++++
+title = "An Intro to Physically Based Rendering for Artists and Programmers - Part 1"
+date = 2019-01-31
+
+[extra]
+featured = true
+math = true
++++
 *Note: All figures in this article are from the book [Real-Time Rendering](http://realtimerendering.com/), reused under Fair Use*
 
 Physically Based Rendering is a broad term that could potentially mean many different things depending on the exact context in which it is being used, but the defining characteristic is that there is an attempt being made to emulate or approximate real, physical processes as closely as is practical to create an image.
@@ -26,7 +28,7 @@ Second, it can be deflected or scattered, causing the single ray to be split int
 
 The next thing we will talk about is what happens when light his the border between two different participating mediums. This could be light traveling through air entering water, or light traveling through air "impacting" (in reality, entering) a solid object with some material. When this ocurs, the light is split into two directions, the direction of reflection and the direction of refraction.
 
-If we observe the border between two mediums as a flat plane pointing up as below, we can see the light impact the 'surface' between them at a point. We can see the direction of the light source \`l\`, and the corresponding reflection and refraction vectors, \`r_i\` and \`t\`. \`r_i\` is reflection and \`t\` is refraction, labelled as such because refraction can be thought of as "transmitted" light, so we call this vector t for transmission. This transmission (refraction) vector is the direction in which light that continues *into* the new medium will travel, while the reflection vector is the direction in which light that simply bounces off the surface (the border of the two mediums) will travel. We can also see the surface normal, \`n\`, which is the direction that the surface is pointing.
+If we observe the border between two mediums as a flat plane pointing up as below, we can see the light impact the 'surface' between them at a point. We can see the direction of the light source $l$, and the corresponding reflection and refraction vectors, $r\_i$ and $t$. $r\_i$ is reflection and $t$ is refraction, labelled as such because refraction can be thought of as "transmitted" light, so we call this vector t for transmission. This transmission (refraction) vector is the direction in which light that continues *into* the new medium will travel, while the reflection vector is the direction in which light that simply bounces off the surface (the border of the two mediums) will travel. We can also see the surface normal, $n$, which is the direction that the surface is pointing.
 
 ![reflection and refraction vectors](/assets/img/graphics/refraf.png)
 

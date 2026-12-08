@@ -1,8 +1,7 @@
----
-layout: Post
-title: "Concentration Final Assignment"
-date: 2016-04-14
----
++++
+title = "Concentration Final Assignment"
+date = 2016-04-14
++++
 
 This is the result of several months of work on one subject. I chose the
 subject of my concentration back January and then spent four months working

@@ -1,4 +1,4 @@
----
-title: Asteroids
-layout: Asteroids
----
++++
+title = "Asteroids"
+template = "asteroids.html"
++++

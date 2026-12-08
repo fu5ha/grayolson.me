@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block body_class %}layout-asteroids{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div id="asteroids" class="asteroids-container">
+  <iframe id="asteroids-frame" src="/assets/asteroids/" title="Asteroids" autofocus></iframe>
+  {{ page.content | safe }}
+</div>
+<script>
+  (function () {
+    var frame = document.getElementById("asteroids-frame");
+    if (!frame) return;
+    frame.focus();
+    setTimeout(function () { frame.focus(); }, 200);
+    frame.addEventListener("blur", function () { frame.focus(); });
+  })();
+</script>
+{% endblock %}

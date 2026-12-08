@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block body_class %}layout-page{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+  {% if page is defined %}
+    {% set current = page %}
+  {% else %}
+    {% set current = section %}
+  {% endif %}
+  <header class="page-header">
+    <h1 class="page-title">{{ current.title }}</h1>
+  </header>
+
+  <div class="prose">
+    {{ current.content | safe }}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}404 Page Not Found — {{ config.title }}{% endblock %}
+{% block body_class %}layout-error{% endblock %}
+
+{% block content %}
+<div class="page-wrapper error-page">
+  <div class="error-page__oops">😱 Oooops!</div>
+  <h1 class="error-page__title"><strong>404</strong> Page Not Found</h1>
+  <p class="error-page__text">It seems you found a broken link. Sorry about that.</p>
+  <p><a class="btn" href="{{ get_url(path='/') }}">&larr; back home</a></p>
+</div>
+{% endblock %}

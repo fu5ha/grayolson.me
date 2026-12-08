@@ -1,9 +1,10 @@
----
-layout: Post
-title: "The plight of the misunderstood memory ordering"
-date: 2025-06-17
-featured: true
----
++++
+title = "The plight of the misunderstood memory ordering"
+date = 2025-06-17
+
+[extra]
+featured = true
++++
 [Rust Atomics and Locks](https://marabos.nl/atomics/), the [Rustonomicon's page on atomics](https://doc.rust-lang.org/stable/nomicon/atomics.html), much of the standard library's [documentation](https://doc.rust-lang.org/stable/std/sync/atomic/index.html), and many more sources already provide a wealth of great information about writing fast and correct concurrent programs in Rust.
 
 I want to talk about a specific and very important part of concurrent programming, one which I misunderstood for a long time, and one which I now see commonly misunderstood and misused when reading Rust code that uses atomics, which is memory [`Ordering`](https://doc.rust-lang.org/stable/std/sync/atomic/enum.Ordering.html).

@@ -1,8 +1,7 @@
----
-layout: Post
-title: "The Hacker Manifesto"
-date: 2018-02-06
----
++++
+title = "The Hacker Manifesto"
+date = 2018-02-06
++++
 
   **Note**: This is a very slightly edited copy/mirror of a fairly famous piece of writing
 originally published in the magazine *Phrack* in 1986 by "The Mentor." Many have found

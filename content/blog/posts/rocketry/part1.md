@@ -1,8 +1,7 @@
----
-layout: Post
-title: "Rocketry Part 1: Initial Design Ideas"
-date: 2017-01-09
----
++++
+title = "Rocketry Part 1: Initial Design Ideas"
+date = 2017-01-09
++++
 <a id="org7718ea5"></a>
 
 Today we started a rocketry assignment in my engineering class. The objective is to make a model rocket that has an apogee of as close to 300ft as possible and that touches down in as close to 30 seconds as possible. I have a few ideas for possible designs, which I've written down here. Next I'll recreate them in OpenRocket and see what they look like.

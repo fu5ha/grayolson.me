@@ -1,9 +1,10 @@
----
-layout: Post
-title: "A Whirlwind Tour of Games Color Management"
-date: 2023-07-27
-featured: true
----
++++
+title = "A Whirlwind Tour of Games Color Management"
+date = 2023-07-27
+
+[extra]
+featured = true
++++
 
 A coworker recently asked me this question during a discussion about color management and encoding. I wrote the original version of this post in response, and thought it was an interesting enough "whirlwind tour" of my current understanding of CG color theory and management that it was worth posting publicly.
 

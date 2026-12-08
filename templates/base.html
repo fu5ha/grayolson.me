@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set meta_title = config.title %}
+  {% set meta_desc = config.description %}
+  {% set meta_url = current_url | default(value=config.base_url) %}
+  {% if page is defined %}
+    {% if page.title %}{% set meta_title = page.title %}{% endif %}
+    {% if page.description %}{% set meta_desc = page.description %}{% endif %}
+  {% elif section is defined %}
+    {% if section.title %}{% set meta_title = section.title %}{% endif %}
+    {% if section.description %}{% set meta_desc = section.description %}{% endif %}
+  {% endif %}
+  <title>{% block title %}{{ meta_title }}{% endblock %}</title>
+  <meta name="description" content="{{ meta_desc }}">
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:title" content="{{ meta_title }}">
+  <meta property="og:description" content="{{ meta_desc }}">
+  <meta property="og:url" content="{{ meta_url }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@{{ config.extra.twitter }}">
+  <meta name="twitter:creator" content="@{{ config.extra.twitter }}">
+  <meta name="twitter:title" content="{{ meta_title }}">
+  <meta name="twitter:description" content="{{ meta_desc }}">
+  <link rel="me" href="{{ config.extra.mastodon }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ config.title }} (RSS)" href="{{ get_url(path='rss.xml') }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }} (Atom)" href="{{ get_url(path='atom.xml') }}">
+  <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
+  {% if page is defined and page.extra.math is defined and page.extra.math %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  {% endif %}
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% block header %}
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      {% block nav_first %}
+      <a class="site-nav__link" href="{{ get_url(path='/') }}">home</a>
+      {% endblock %}
+      {% for item in config.extra.nav_items %}
+      <a class="site-nav__link"
+         href="{% if item.external %}{{ item.to }}{% else %}{{ get_url(path=item.to) }}{% endif %}"
+         {% if item.external %}rel="noopener noreferrer"{% endif %}>{{ item.text }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  {% endblock %}
+
+  <main class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="site-footer__copy">&copy; gray olson</p>
+      <p class="site-footer__meta">
+        <a href="{{ get_url(path='rss.xml') }}">rss</a>
+        <span aria-hidden="true">&middot;</span>
+        built with <a href="https://www.getzola.org/" rel="noopener noreferrer"><strong>zola</strong></a>.
+      </p>
+    </div>
+  </footer>
+  {% endblock %}
+</body>
+</html>

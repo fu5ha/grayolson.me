@@ -1,9 +1,8 @@
----
-layout: Post
-title: "ultraviolet 0.4 Released"
-date: 2019-12-9
-featured: false
----
++++
+title = "ultraviolet 0.4 Released"
+date = 2019-12-09
+path = "blog/posts/ultraviolet-0.4"
++++
 
 ## Introduction
 

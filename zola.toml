@@ -1,0 +1,26 @@
+base_url = "https://www.grayolson.com"
+title = "Gray Olson"
+description = "Personal site and blog of Gray Olson — artist, programmer, and student."
+compile_sass = true
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["rss.xml", "atom.xml"]
+
+[markdown]
+
+[markdown.highlighting]
+theme = "one-dark-pro"
+
+[extra]
+author = "Gray Olson"
+twitter = "fu5ha"
+mastodon = "https://mastodon.art/@fu5ha"
+
+nav_items = [
+    { to = "https://www.artstation.com/grayolson", text = "art", external = true },
+    { to = "https://www.youtube.com/channel/UCRoVzHvZ_h2rHy-ef4sUQ3w", text = "videos", external = true },
+    { to = "/blog/", text = "blog", external = false },
+    { to = "https://twitter.com/fu5ha", text = "twitter", external = true },
+    { to = "https://github.com/fu5ha/", text = "github", external = true },
+    { to = "https://mastodon.art/@fu5ha", text = "mastodon", external = true },
+]

@@ -1,22 +1,19 @@
-# Grayolson.com
-My personal website, built using React and [Phenomic](https://github.com/MoOx/phenomic), a static site generator [ 
+# grayolson.com
 
-## Install dependencies
+My personal website and blog, built with [Zola](https://www.getzola.org/).
+
+## Development
+
+Install [Zola](https://www.getzola.org/documentation/getting-started/installation/), then run the local dev server with live reload:
 
 ```sh
-npm install
+zola serve
 ```
 
-## Run development server
+## Build
+
+Generates the static site in `./public`:
 
 ```sh
-npm start
-```
-
-## Build for production
-
-Generates static files in `./dist`
-
-```sh
-npm run build
+zola build
 ```

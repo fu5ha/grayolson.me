@@ -1,0 +1,36 @@
+{% component post_preview(page, small=false) %}
+<article class="post-preview{% if small %} post-preview--small{% endif %}">
+  <a class="post-preview__title" href="{{ page.permalink | safe }}">{{ page.title }}</a>
+  {% if page.date %}
+  <time class="post-preview__date" datetime="{{ page.date | date(format='%Y-%m-%d') }}">
+    {{ page.date | date(format="%a %b %d %Y") | lower }}
+  </time>
+  {% endif %}
+  {% if not small %}
+    {% if page.description %}
+    <p class="post-preview__desc">{{ page.description }}</p>
+    {% endif %}
+    <div class="post-preview__actions">
+      <a class="btn" href="{{ page.permalink | safe }}">read more &rarr;</a>
+    </div>
+  {% endif %}
+</article>
+{% endcomponent post_preview %}
+
+{% component about_divider() %}
+<div class="about-divider" aria-hidden="true">
+  <svg width="90" height="90" viewBox="675 978 90 90" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+      <circle id="path-1" cx="45" cy="45" r="45"></circle>
+    </defs>
+    <g id="me-icon" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(675.000000, 978.000000)">
+      <mask id="mask-2" fill="white">
+        <use xlink:href="#path-1"></use>
+      </mask>
+      <use fill="#1D191F" xlink:href="#path-1"></use>
+      <ellipse fill="#E66C7E" mask="url(#mask-2)" cx="45" cy="73" rx="33" ry="28"></ellipse>
+      <circle fill="#FFFFFF" mask="url(#mask-2)" cx="45" cy="30" r="16"></circle>
+    </g>
+  </svg>
+</div>
+{% endcomponent about_divider %}

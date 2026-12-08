@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block body_class %}layout-blog{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+  <header class="page-header">
+    <h1 class="page-title">{{ section.title }}</h1>
+  </header>
+
+  <div class="prose">
+    {{ section.content | safe }}
+  </div>
+
+  <hr class="section-divider">
+
+  <section class="posts-section" aria-labelledby="featured-heading">
+    <h2 id="featured-heading" class="posts-section__heading">Featured Posts</h2>
+    <div class="posts-list">
+      {% for p in section.pages %}
+        {% if p.extra.featured is defined and p.extra.featured %}
+          {{< post_preview page={p} small={false} />}}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="posts-section" aria-labelledby="other-heading">
+    <h2 id="other-heading" class="posts-section__heading">Other Posts</h2>
+    <div class="posts-list">
+      {% set_global other_count = 0 %}
+      {% for p in section.pages %}
+        {% if not (p.extra.featured is defined and p.extra.featured) %}
+          {% if other_count < 2 %}
+            {{< post_preview page={p} small={false} />}}
+          {% endif %}
+          {% set_global other_count = other_count + 1 %}
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% if other_count > 2 %}
+    <div class="posts-list posts-list--compact">
+      {% set_global compact_idx = 0 %}
+      {% for p in section.pages %}
+        {% if not (p.extra.featured is defined and p.extra.featured) %}
+          {% if compact_idx >= 2 %}
+            {{< post_preview page={p} small={true} />}}
+          {% endif %}
+          {% set_global compact_idx = compact_idx + 1 %}
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

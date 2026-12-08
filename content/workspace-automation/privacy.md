@@ -1,8 +1,8 @@
----
-title: Privacy Policy
-layout: Page
-description: Privacy policy for Fusha's Workspace Automation.
----
++++
+title = "Privacy Policy"
+description = "Privacy policy for Fusha's Workspace Automation."
+template = "page.html"
++++
 
 Fusha's Workspace Automation is a personal tool used only by Gray Olson on her own Google accounts.
 

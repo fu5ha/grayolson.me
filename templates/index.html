@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block body_class %}layout-homepage{% endblock %}
+
+{% block nav_first %}
+<a class="site-nav__link" href="#about">about</a>
+{% endblock %}
+
+{% block content %}
+{{ section.content | safe }}
+{% endblock %}

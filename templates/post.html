@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block og_type %}article{% endblock %}
+{% block body_class %}layout-post{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+  <article class="post">
+    <header class="page-header">
+      <h1 class="page-title">{{ page.title }}</h1>
+      {% if page.date %}
+      <div class="post-meta">
+        <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">
+          {{ page.date | date(format="%a %b %d %Y") }}
+        </time>
+        {% if page.reading_time %}
+        <span aria-hidden="true">&middot;</span>
+        <span>{{ page.reading_time }} min read</span>
+        {% endif %}
+      </div>
+      {% endif %}
+    </header>
+
+    <div class="prose">
+      {{ page.content | safe }}
+    </div>
+  </article>
+
+  {% set blog = get_section(path="blog/_index.md") %}
+  <hr class="section-divider">
+  <section class="posts-section" aria-labelledby="latest-heading">
+    <h2 id="latest-heading" class="posts-section__heading">Latest Posts</h2>
+    <div class="posts-list">
+      {% set_global shown = 0 %}
+      {% for p in blog.pages %}
+        {% if p.permalink != page.permalink and shown < 2 %}
+          {{< post_preview page={p} small={false} />}}
+          {% set_global shown = shown + 1 %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}
